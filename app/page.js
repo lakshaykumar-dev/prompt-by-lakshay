@@ -100,12 +100,12 @@ function PromptCard({ prompt, onCopied }) {
 
       {prompt.example && (
         <div className="compare">
-          <div className="sample before">
-            <span className="label">Typical AI output</span>
+          <div className={`sample before${prompt.example.beforeLabel ? " raw" : ""}`}>
+            <span className="label">{prompt.example.beforeLabel || "Typical AI output"}</span>
             <p>{prompt.example.before}</p>
           </div>
           <div className="sample after">
-            <span className="label">With this prompt</span>
+            <span className="label">{prompt.example.afterLabel || "With this prompt"}</span>
             <p>{prompt.example.after}</p>
           </div>
         </div>
