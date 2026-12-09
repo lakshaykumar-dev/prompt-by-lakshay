@@ -2,6 +2,8 @@
 
 A small Next.js site with prompts you copy and paste into Claude to get writing that sounds like a person.
 
+Live site: https://prompt-by-lakshay.vercel.app/
+
 ## Run locally
 
 ```bash
