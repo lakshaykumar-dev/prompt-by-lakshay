@@ -134,7 +134,7 @@ export default function Home() {
         <div className="wrap nav-inner">
           <a href="#" className="brand">
             <ClaudeMark />
-            <span>Human Prompts</span>
+            <span>Prompt by Lakshay</span>
           </a>
           <div className="nav-links">
             <a href="#prompts">Prompts</a>
@@ -200,7 +200,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span className="brand small"><ClaudeMark size={20} /> Human Prompts</span>
+          <span className="brand small"><ClaudeMark size={20} /> Prompt by Lakshay</span>
           <span>Created by <strong>Lakshay Kumar</strong></span>
           <span>Built for use with Claude. Not affiliated with Anthropic.</span>
         </div>

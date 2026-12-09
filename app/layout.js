@@ -5,7 +5,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata = {
-  title: "Human Prompts for Claude",
+  title: "Prompt by Lakshay",
   description: "Copy a prompt, paste it into Claude, get writing that sounds like a person.",
 };
 
