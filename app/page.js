@@ -66,8 +66,7 @@ function PromptCard({ prompt, onCopied }) {
           <p className="meta">
             {prompt.category}
             {rules > 0 && <> <span aria-hidden="true">·</span> {rules} rules</>}
-            {" "}<span aria-hidden="true">·</span> {words} words
-          </p>
+            {" "}<span aria-hidden="true">·</span> {words} words          </p>
         </div>
         <button className={`btn primary copy${copied ? " done" : ""}`} onClick={copy}>
           <span className="swap" data-on={copied}>
@@ -134,6 +133,13 @@ export default function Home() {
             Ready to paste prompts for writing, meetings, code and design. Copy
             one into Claude or Claude Code, then ask for what you need.
           </p>
+          <div className="author-note">
+            <span className="avatar" aria-hidden="true">LK</span>
+            <p>
+              Hey, I&apos;m Lakshay. I made these for my own work and kept
+              tweaking them in Claude until the results were good. What you see
+              here are the versions I actually use.            </p>
+          </div>
         </header>
 
         <section id="prompts" className="library wrap" aria-label="Prompt library">

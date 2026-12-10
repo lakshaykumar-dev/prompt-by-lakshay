@@ -65,7 +65,14 @@ p { text-wrap: pretty; }
 .intro h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; max-width: 24ch; }
 .lead { font-size: 18px; color: var(--muted); max-width: 52ch; margin: var(--s4) 0 0; }
 
-/* Library: index + list, no card containers */
+.author-note { display: flex; gap: var(--s3); align-items: flex-start; max-width: 60ch; margin-top: var(--s8); }
+.author-note p { margin: 0; font-size: 15px; color: var(--muted); }
+.avatar {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 13px; font-weight: 600;
+}/* Library: index + list, no card containers */
 .library {
   display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s12);
   align-items: start; padding-bottom: var(--s24);
