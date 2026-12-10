@@ -1,6 +1,6 @@
 # Prompt by Lakshay
 
-A small Next.js site with prompts you copy and paste into Claude to get writing that sounds like a person.
+A small Next.js site with ready to paste prompts for Claude and Claude Code: human sounding writing, meeting notes, and frontend design cleanup.
 
 Live site: https://prompt-by-lakshay.vercel.app/
 

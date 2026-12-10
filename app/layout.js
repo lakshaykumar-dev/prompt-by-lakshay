@@ -7,7 +7,7 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif" });
 
 export const metadata = {
   title: "Prompts",
-  description: "Copy a prompt, paste it into Claude, get writing that sounds like a person.",
+  description: "Ready to paste prompts for Claude and Claude Code: writing, meeting notes, code and frontend design.",
 };
 
 export const viewport = {

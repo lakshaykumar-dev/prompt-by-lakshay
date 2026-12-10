@@ -64,7 +64,9 @@ function PromptCard({ prompt, onCopied }) {
           <h2>{prompt.title}</h2>
           <p className="desc">{prompt.description}</p>
           <p className="meta">
-            {prompt.category} <span aria-hidden="true">·</span> {rules} rules <span aria-hidden="true">·</span> {words} words
+            {prompt.category}
+            {rules > 0 && <> <span aria-hidden="true">·</span> {rules} rules</>}
+            {" "}<span aria-hidden="true">·</span> {words} words
           </p>
         </div>
         <button className={`btn primary copy${copied ? " done" : ""}`} onClick={copy}>
@@ -127,10 +129,10 @@ export default function Home() {
 
       <main>
         <header className="intro wrap">
-          <h1>Prompts that make Claude sound like a person.</h1>
+          <h1>Prompts that get better work out of Claude.</h1>
           <p className="lead">
-            Copy one, paste it at the start of a Claude chat, then ask for your
-            note or document. Claude keeps the style for the whole chat.
+            Ready to paste prompts for writing, meetings, code and design. Copy
+            one into Claude or Claude Code, then ask for what you need.
           </p>
         </header>
 

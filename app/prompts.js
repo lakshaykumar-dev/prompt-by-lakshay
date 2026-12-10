@@ -124,4 +124,78 @@ ${styleRules}
 
 Reply only with "Paste your meeting transcript or notes." and wait for them.`,
   },
+  {
+    id: "frontend-no-ai-slop",
+    title: "Remove AI slop from your frontend",
+    category: "Frontend design",
+    description:
+      "For Claude Code. Installs Impeccable, fixes the generic look AI tools default to, then adds one or two purposeful animations from React Bits.",
+    example: {
+      beforeLabel: "What AI builds by default",
+      afterLabel: "What you get after",
+      before: `Inter for every piece of text
+Purple to blue gradients and gradient headings
+A small label above every heading
+Cards nested inside cards
+Gray text on colored backgrounds
+Missing hover, focus and empty states
+No motion, or motion on everything`,
+      after: `Fonts chosen for your product
+Color used with a reason
+Headings that stand on their own
+Flat structure with clear grouping
+Text that passes contrast checks
+Every control has its states
+One or two animations with a clear job`,
+    },
+    text: `You are working in my frontend project in Claude Code. Remove generic "AI slop" design from the UI using Impeccable (https://github.com/pbakaus/impeccable), then fix everything it finds.
+
+Step 1. Install Impeccable
+1. From the project root, run: npx impeccable install --providers=claude --scope=project
+2. When the installer offers the design hook, accept it.
+3. If the install fails, clone https://github.com/pbakaus/impeccable and copy its .claude/skills/impeccable folder into this project's .claude/skills/ folder.
+4. A new skill only loads after Claude Code reloads. So for this session, read .claude/skills/impeccable/SKILL.md yourself and follow it, together with the reference files it links to.
+
+Step 2. Learn the project
+1. Follow the skill's init flow and write PRODUCT.md. Ask me only what you cannot work out from the code.
+2. If there is an existing visual system, follow the document flow and write DESIGN.md.
+3. Find the main pages and start the dev server.
+
+Step 3. Find the slop
+1. Run: npx impeccable detect --json on the source folder.
+2. Run the same command on the dev server URL, so it can check contrast and text size on the rendered page.
+3. Run the skill's critique and audit playbooks on the main pages.
+4. Show me a short list of the problems ranked P0 to P3.
+
+Step 4. Fix it
+Fix the problems in priority order. Keep the brand, content and features unless I say otherwise. Read reference/craft-floor.md before you edit any UI. At minimum, remove these:
+1. One font everywhere picked by habit, like Inter, with no clear type scale
+2. Purple to blue gradients, gradient text and glow effects
+3. Small labels or eyebrows above headings
+4. Cards nested inside cards, and same size icon cards used as the page layout
+5. A big number hero with small stat labels
+6. Glass and blur used only as decoration
+7. A colored bar down one side of a rounded box
+8. Emoji or unicode symbols used as icons
+9. Monospace text used only to look technical
+10. A border and a wide soft shadow on the same box
+11. Gray text on colored backgrounds, and any text below 4.5:1 contrast
+12. Missing hover, focus, active, disabled, loading, empty and error states
+13. Motion without a reduced motion fallback
+
+Step 5. Add purposeful motion with React Bits
+Skip this step if the project does not use React.
+1. Browse https://reactbits.dev and pick one or two components at most. Each one needs a clear job, such as a text reveal on the main heading, feedback on the primary button, or a subtle background that fits the brand.
+2. Match the project's flavor. Use TS or JS to match the code, and TW or CSS to match the styling.
+3. Install with the shadcn CLI, for example: npx shadcn@latest add @react-bits/SplitText-TS-TW
+4. If the project has a components.json, add "@react-bits": "https://reactbits.dev/r/{name}.json" under "registries" first.
+5. Do not use cursor effects, particle or shader backgrounds behind text, glass effects or anything that hurts readability. Use only the free components, never React Bits Pro.
+6. Wrap every animation in a prefers-reduced-motion check, and make sure text contrast still passes.
+
+Step 6. Polish and recheck
+Run the polish playbook. Run the detector again and repeat until it reports no unexplained findings.
+
+Step 7. Report
+Tell me what you changed, what you skipped and why, and what you need from me, such as a logo, real images or final copy. Remind me to reload Claude Code so /impeccable works as a command next time.`,
+  },
 ];
