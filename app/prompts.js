@@ -129,7 +129,7 @@ Reply only with "Paste your meeting transcript or notes." and wait for them.`,
     title: "Remove AI slop from your frontend",
     category: "Frontend design",
     description:
-      "For Claude Code. Installs Impeccable, fixes the generic look AI tools default to, then adds one or two purposeful animations from React Bits.",
+      "For Claude Code. Installs Impeccable, fixes the generic look AI tools default to, adds one or two purposeful animations from React Bits, then checks the result against Emil Kowalski's motion rules and Vercel's interface guidelines.",
     example: {
       beforeLabel: "What AI builds by default",
       afterLabel: "What you get after",
@@ -191,11 +191,14 @@ Skip this step if the project does not use React.
 4. If the project has a components.json, add "@react-bits": "https://reactbits.dev/r/{name}.json" under "registries" first.
 5. Do not use cursor effects, particle or shader backgrounds behind text, glass effects or anything that hurts readability. Use only the free components, never React Bits Pro.
 6. Wrap every animation in a prefers-reduced-motion check, and make sure text contrast still passes.
+7. Check the motion with Emil Kowalski's skills (https://github.com/emilkowalski/skills). Install them with: npx skills@latest add emilkowalski/skills. Read the review-animations skill and fix what it flags, such as timing, easing and where a popover animates from.
 
 Step 6. Polish and recheck
-Run the polish playbook. Run the detector again and repeat until it reports no unexplained findings.
+1. Run the polish playbook. Run the detector again and repeat until it reports no unexplained findings.
+2. Do a last review against Vercel's Web Interface Guidelines. Install with: npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines. Read its SKILL.md and fix any accessibility, forms or focus problems it finds.
+3. Do not add more design skills than these. Rules from different skills start to fight each other.
 
 Step 7. Report
-Tell me what you changed, what you skipped and why, and what you need from me, such as a logo, real images or final copy. Remind me to reload Claude Code so /impeccable works as a command next time.`,
+Tell me what you changed, what you skipped and why, and what you need from me, such as a logo, real images or final copy. Remind me to reload Claude Code so /impeccable and the other new skills work as commands next time.`,
   },
 ];
