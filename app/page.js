@@ -58,14 +58,13 @@ function PromptCard({ prompt, onCopied }) {
   }
 
   return (
-    <article className="card" id={prompt.id}>
-      <header className="card-head">
-        <div className="card-info">
-          <p className="kicker">{prompt.category}</p>
+    <article className="prompt" id={prompt.id}>
+      <header className="prompt-head">
+        <div className="prompt-info">
           <h2>{prompt.title}</h2>
           <p className="desc">{prompt.description}</p>
           <p className="meta">
-            {rules} rules <span aria-hidden="true">/</span> {words} words <span aria-hidden="true">/</span> {lines.length} lines
+            {prompt.category} <span aria-hidden="true">·</span> {rules} rules <span aria-hidden="true">·</span> {words} words
           </p>
         </div>
         <button className={`btn primary copy${copied ? " done" : ""}`} onClick={copy}>
@@ -133,28 +132,19 @@ export default function Home() {
             Copy one, paste it at the start of a Claude chat, then ask for your
             note or document. Claude keeps the style for the whole chat.
           </p>
-          <ol className="steps">
-            <li><span>1</span>Copy a prompt</li>
-            <li><span>2</span>Paste it into a new chat</li>
-            <li><span>3</span>Ask for what you need</li>
-          </ol>
         </header>
 
         <section id="prompts" className="library wrap" aria-label="Prompt library">
-          <aside className="index">
-            <p className="index-title">{prompts.length} prompts</p>
+          <nav className="index" aria-label="All prompts">
             <ul>
               {prompts.map((p) => (
                 <li key={p.id}>
-                  <a href={`#${p.id}`}>
-                    <span>{p.title}</span>
-                    <small>{p.category}</small>
-                  </a>
+                  <a href={`#${p.id}`}>{p.title}</a>
                 </li>
               ))}
             </ul>
-          </aside>
-          <div className="cards">
+          </nav>
+          <div className="list">
             {prompts.map((p) => (
               <PromptCard key={p.id} prompt={p} onCopied={showToast} />
             ))}
