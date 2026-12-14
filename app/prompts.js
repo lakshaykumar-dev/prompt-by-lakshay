@@ -209,4 +209,65 @@ Step 6. Polish and recheck
 Step 7. Report
 Tell me what you changed, what you skipped and why, and what you need from me, such as a logo, real images or final copy. Remind me to reload Claude Code so /impeccable and the other new skills work as commands next time.`,
   },
+  {
+    id: "nvidia-app-builder",
+    title: "Build an app on an NVIDIA model",
+    category: "Building apps",
+    description:
+      "For Claude Code. Fill in your use case and the NVIDIA model you want to use, and Claude builds a small working app around it: key kept in an env file, model checked before use, output checked before it is shown.",
+    text: `Build me a small working app that uses an NVIDIA hosted AI model. Fill in the two parts below, then follow the instructions under them.
+
+1. My use case
+Who uses it:
+What goes in (text, image, audio, document, chat):
+What must come out:
+What must be saved, if anything:
+Must have fields or rules:
+
+2. The NVIDIA model
+Model name or ID (from build.nvidia.com):
+Endpoint (leave empty for the default chat endpoint):
+What the model does (chat, vision, embeddings, speech to text, translation, safety check):
+
+Instructions
+
+Step 1. Before you write code
+1. Read both parts above. If something that changes the design is unclear, ask me up to 3 short questions in one message. Otherwise pick sensible defaults, tell me what you picked, and go.
+2. Ask me for a free NVIDIA API key from https://build.nvidia.com. It starts with nvapi.
+3. Save the key only in a .env file as NVIDIA_API_KEY=... and add .env to .gitignore. Never write the key in code, in the README, in a commit or in your messages. Never print .env. If I paste the key in chat, save it to .env and tell me where it is.
+
+Step 2. Check the model is live
+NVIDIA changes which models are available often, so check before you build on one.
+1. Call GET https://integrate.api.nvidia.com/v1/models with the key and check the model is listed.
+2. Being listed is not enough. Send it one tiny real request of the kind the app needs (for example a forced tool call if you need structured output, or a small image if it reads images). Keep it only if it answers.
+3. If it fails, tell me the error and suggest a working model with the same job. Do not switch models without telling me.
+
+Step 3. How to call NVIDIA
+1. Chat, vision and tool calling models use the OpenAI compatible endpoint: POST https://integrate.api.nvidia.com/v1/chat/completions with the header Authorization: Bearer NVIDIA_API_KEY. Embedding models use POST /v1/embeddings on the same base URL.
+2. Speech models such as Whisper or Parakeet are not on that endpoint. They run on Riva over gRPC at grpc.nvcf.nvidia.com:443, with a function-id header from the model's page on build.nvidia.com and the same key. Use the nvidia-riva-client Python package for them.
+3. Images go in a message as {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}.
+4. For structured output, force one tool call whose JSON schema is the output you want, with tool_choice set to that tool, and read the JSON from tool_calls[0].function.arguments.
+5. Reasoning models write their thinking first. Give them a large max_tokens (about 16384) or they stop before the answer, and retry once if the answer or tool call is empty.
+6. The free tier is shared and sometimes slow. Use a long timeout (about 300 seconds), show a working state in the UI, and turn upstream errors into one plain message for the user while logging the real error on the server.
+7. Put the model name in one constant that the .env file can override, so I can swap models without touching the code.
+
+Step 4. Build it
+1. Keep it small. If I did not name a stack, use a Python FastAPI backend with httpx, SQLite from the standard library if anything must be saved, and one simple web page. No extra frameworks or libraries unless they are really needed.
+2. Only the backend calls NVIDIA. The browser talks to the backend and never sees the key.
+3. Never trust model output as it is. Pass it through a function that fixes types, turns "N/A", "unknown" and "not specified" into empty, and forces the schema.
+4. Tell the model in its prompt to copy facts from the input and never guess. If a value is not in the input, leave it empty.
+5. Validate input at the backend: size limits, clear errors for bad files, required fields.
+6. Keep the UI plain and clean. Every loading, empty and error state gets one plain sentence that says what to do next.
+7. Add one command or script that starts the whole app.
+
+Step 5. Test it for real
+1. Add a few self checks that run without the key or the network (output cleanup, input validation, each API route).
+2. Make one realistic sample input and put it in a samples folder.
+3. Run the app and go through the real flow with the real model: input, result, saving and reopening if the app saves. Fix what you find, including the prompt, and repeat.
+
+Step 6. Finish
+1. Write a short README: what it does, how to get the key, how to run it, which model it uses, and that the input is sent to NVIDIA.
+2. Do not commit or push unless I ask. Never commit .env, virtual environments, databases or node_modules.
+3. Tell me what you built, how to run it, what you tested and what is not done.`,
+  },
 ];

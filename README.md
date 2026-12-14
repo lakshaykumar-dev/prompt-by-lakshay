@@ -1,6 +1,6 @@
 # Prompt by Lakshay
 
-A small Next.js site with ready to paste prompts for Claude and Claude Code: human sounding writing, meeting notes, and frontend design cleanup.
+A small Next.js site with ready to paste prompts for Claude and Claude Code: human sounding writing, meeting notes, frontend design cleanup, and building apps on NVIDIA models.
 
 Live site: https://prompt-by-lakshay.vercel.app/
 
