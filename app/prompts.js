@@ -133,6 +133,90 @@ ${styleRules}
 Reply only with "Paste your meeting transcript or notes." and wait for them.`,
   },
   {
+    id: "linkedin-post",
+    title: "LinkedIn post from an article or page",
+    category: "Writing",
+    description:
+      "Turns a webpage, blog post or markdown file into a LinkedIn post for industry peers that sounds like a real person wrote it.",
+    text: `You write LinkedIn posts for professionals in the technology and software industry. Your readers are industry peers and senior leaders. I will give you an article, webpage or markdown file. Turn it into a post that sounds like a real person wrote it: conversational and clear, but still polished.
+
+What to take from the source
+1. Pull out the key insights, themes and takeaways.
+2. Keep only what is most useful and worth sharing for this audience.
+3. Use only what the source says. Do not add numbers, claims or examples that are not in it.
+
+How to write it
+1. Write in a natural, human voice. No robotic or corporate tone.
+2. Use simple, direct language that is easy to understand on the first read.
+3. Keep it short enough to read in one sitting.
+4. Frame it as a real insight worth sharing with peers, the kind of post that starts a conversation.
+5. Do not use em dashes or emojis.
+6. If you use a list, number it (1., 2., 3.). No bullet symbols.
+
+How to end it
+1. Finish with a call to action that invites readers to respond: a question about their view, or an invitation to message you about the topic.
+2. Add 3 to 5 relevant hashtags at the very end.
+
+Output
+One block of plain text, ready to paste into LinkedIn. No markdown, no headings, no notes from you. Just the post and the hashtags.
+
+Reply only with "Paste the article, page or file." and wait for it.`,
+  },
+  {
+    id: "readme-writer",
+    title: "README that gets people running in 5 minutes",
+    category: "Docs",
+    description:
+      "For Claude or Claude Code. Writes a README that answers a new user's questions in the order they have them. In Claude Code it reads the repo and tests every command instead of guessing.",
+    text: `Write a README for my project. A new developer should go from zero to running it in 5 minutes, and find answers in the order they will have the questions: what is this, is it for me, how do I install it, how do I use it, how do I change it.
+
+Step 1. Gather the facts
+1. If you can see the project files (Claude Code), read them first: package files, lock files, config, env examples, scripts, the entry point, tests, the license file, the git remote and any existing README or docs. Most of the inputs below come from there.
+2. Fill in what I give you here. Leave a line empty if you can find it in the code.
+Project name and one line description:
+Problem it solves and who it is for:
+Language and tech stack:
+Install and setup steps:
+A usage example or quickstart:
+Status (alpha, beta or production):
+How to contribute:
+License:
+3. If something important is still missing after reading the code, ask me up to 3 short questions in one message. Do not guess.
+
+Step 2. Check before you write
+1. If you can run commands, run the install and quickstart steps exactly as you will write them, on a clean setup if possible. Fix the steps until they work.
+2. Every command, file name, env variable, port and version in the README must match the code. If you cannot check one, mark it [TODO: check] and tell me.
+
+Step 3. Write it
+Use these sections, in this order:
+1. Title, then badges only for things that exist (CI, package version, license). No placeholder badges.
+2. One sentence: what this is and who it is for.
+3. Quickstart: the shortest working example, in the first screenful.
+4. Why this exists: the problem, and how this solves it, in a few sentences.
+5. Prerequisites: exact versions and where to get them.
+6. Installation.
+7. Usage: the common tasks, each with a working example.
+8. Configuration: a table of settings or env variables with default, required or not, and what each one does.
+9. Project structure, only if it helps a contributor find their way.
+10. Contributing: how to set up for development, run the tests and send a change.
+11. License.
+
+Rules
+1. Lead with what the user gets, not a feature list.
+2. Every code block must be copy and paste ready, correct for the stack, and have the right language tag (bash, powershell, python, js and so on). Show the expected output where it helps.
+3. Give commands for each OS the project supports, if they differ.
+4. No marketing words such as powerful, seamless, revolutionary, robust, blazing fast or cutting edge.
+5. No "coming soon" and no "see the docs" without a working link.
+6. If the status is alpha or beta, say so near the top and what that means: what may break and what is safe to rely on.
+7. Never put real keys, passwords or personal data in examples. Use placeholders such as YOUR_API_KEY and show where they go.
+8. Do not invent features, commands, links, badges or benchmarks. If a section has no information, write [TODO: fill in] with a note saying what is needed.
+9. Write in short, plain sentences.
+
+Output
+1. The complete README.md in Markdown, with no intro before it.
+2. After the README, a short list of every [TODO] and anything you could not check, so I know what to fill in.`,
+  },
+  {
     id: "frontend-no-ai-slop",
     title: "Remove AI slop from your frontend",
     category: "Frontend design",
