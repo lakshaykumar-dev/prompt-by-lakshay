@@ -229,6 +229,42 @@ Model name or ID (from build.nvidia.com):
 Endpoint (leave empty for the default chat endpoint):
 What the model does (chat, vision, embeddings, speech to text, translation, safety check):
 
+Free endpoint models to pick from (build.nvidia.com, December 2026)
+The names are as shown on build.nvidia.com. Get the exact API ID from the model's page or from GET /v1/models. Free does not mean working: some listed models still fail, so Step 2 checks before you build.
+
+Chat, agents and tool calling (chat completions endpoint)
+1. nvidia/nemotron-3.5-super-vl-120b-a12b: reasoning, tool calling, text and image in. A good default for extraction and agents.
+2. nvidia/nemotron-3-ultra-550b-a55b: the biggest model, for hard reasoning and long documents.
+3. nvidia/nemotron-3.5-lightning-30b-a3b: fast, for simple chat and extraction.
+4. nvidia/nemotron-3.5-bolt-e4b: small text model for reasoning and tool calling.
+5. minimaxai/minimax-m3.1-flash: fast coding, agents and chat, text and image in.
+6. stepfun-ai/step-5-preview: reasoning and tool calling, text and image in. A preview, so it may change.
+7. thinkingmachines/inkling-2-mini and inkling-2-small: general models, text and image in.
+8. z-ai/glm-5.3-flash: reasoning and tool calling, text and image in.
+9. moonshotai/kimi-k3.1-pro: very large model with 1M context for agentic coding and finance. Often busy.
+10. poolside/laguna-xs-2.1: code generation and coding agents.
+11. google/paligemma: older vision model for questions about an image.
+
+Images, audio and video in
+1. nvidia/nemotron-3-nano-omni-30b-a3b-reasoning: understands text, images, video and speech. Use it for speech to text through the chat endpoint.
+2. nvidia/cosmos3-nano-reasoner: reasons about images and video of the physical world.
+
+Special jobs
+1. nvidia/riva-translate-4b-instruct-v2: translation in 37 languages. Put the target language in the prompt.
+2. nvidia/nemotron-3.5-content-safety and nvidia/llama-3.1-nemotron-safety-guard-8b-v3: check whether text is safe.
+3. fastino/gliner2-pii: finds personal data (PII) in text. Needs its own request format with labels.
+4. perplexity-ai/pplx-decider-v1.3: classification, routing and scoring with probabilities.
+5. nvidia/kumo-tabular and nvidia/kumo-relational: predictions from tables and multi-table data.
+
+Media and other APIs (not the chat endpoint, read the model's API page first)
+1. nvidia/studiovoice and nvidia/bnr: clean up recorded speech and remove background noise.
+2. nvidia/active-speaker-detection and nvidia/body-pose: find who is speaking, or 3D body pose, in video.
+3. nvidia/synthetic-video-detector: detects AI generated video.
+4. nvidia/cosmos3-nano: generates images and video.
+5. Science and driving models such as ipd/rfd4-proteina, nvidia/ising-calibration, streampetr, sparsedrive and bevformer.
+
+Mistral Large 4 is also listed but is being deprecated, so do not build on it.
+
 Instructions
 
 Step 1. Before you write code
@@ -244,8 +280,8 @@ NVIDIA changes which models are available often, so check before you build on on
 
 Step 3. How to call NVIDIA
 1. Chat, vision and tool calling models use the OpenAI compatible endpoint: POST https://integrate.api.nvidia.com/v1/chat/completions with the header Authorization: Bearer NVIDIA_API_KEY. Embedding models use POST /v1/embeddings on the same base URL.
-2. Speech models such as Whisper or Parakeet are not on that endpoint. They run on Riva over gRPC at grpc.nvcf.nvidia.com:443, with a function-id header from the model's page on build.nvidia.com and the same key. Use the nvidia-riva-client Python package for them.
-3. Images go in a message as {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}.
+2. Speech and media models such as Whisper, Studio Voice or Background Noise Removal are not on that endpoint. They usually run over gRPC at grpc.nvcf.nvidia.com:443, with a function-id header from the model's page on build.nvidia.com and the same key (for Riva speech, use the nvidia-riva-client Python package). Follow the API tab on the model's page for these.
+3. Images go in a message as {"type": "image_url", "image_url": {"url": "data:image/png;base64,..."}}. Audio for the omni model goes in as {"type": "input_audio", "input_audio": {"data": "<base64 16 kHz mono WAV>", "format": "wav"}}.
 4. For structured output, force one tool call whose JSON schema is the output you want, with tool_choice set to that tool, and read the JSON from tool_calls[0].function.arguments.
 5. Reasoning models write their thinking first. Give them a large max_tokens (about 16384) or they stop before the answer, and retry once if the answer or tool call is empty.
 6. The free tier is shared and sometimes slow. Use a long timeout (about 300 seconds), show a working state in the UI, and turn upstream errors into one plain message for the user while logging the real error on the server.
