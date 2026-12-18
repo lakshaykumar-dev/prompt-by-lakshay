@@ -153,6 +153,16 @@ p { text-wrap: pretty; }
 .footer-inner { display: flex; justify-content: space-between; gap: var(--s2) var(--s6); flex-wrap: wrap; }
 .footer strong { color: var(--text); font-weight: 500; }
 
+/* Author */
+.author { display: flex; gap: var(--s3); align-items: flex-start; padding-bottom: var(--s12); }
+.author-body { max-width: 60ch; color: var(--muted); font-size: 15px; }
+.author-body p { margin: 0 0 var(--s2); }
+.author-body p:last-child { margin-bottom: 0; }
+.author-name { color: var(--text); font-weight: 600; }
+.author-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); padding-top: var(--s1); }
+.author-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 500; }
+.author-links a:hover { color: var(--accent); }
+
 /* Toast: the one motion moment */
 .toast {
   position: fixed; left: 50%; bottom: var(--s6); z-index: 40;
