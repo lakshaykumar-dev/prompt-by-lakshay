@@ -294,6 +294,40 @@ Step 7. Report
 Tell me what you changed, what you skipped and why, and what you need from me, such as a logo, real images or final copy. Remind me to reload Claude Code so /impeccable and the other new skills work as commands next time.`,
   },
   {
+    id: "unslop-screen",
+    title: "Unslop a vibecoded screen",
+    category: "Frontend design",
+    description:
+      "For Claude Code. Installs Damir Sokolovsky's unslop skill, then audits one screen, agrees a direction with you and fixes it pass by pass like a designer's redline review.",
+    text: `You are working in my frontend project in Claude Code. Use the unslop skill by Damir Sokolovsky (https://github.com/heydamir/unslop) to turn one AI looking screen into a designed one.
+
+Step 1. Install unslop
+1. Run in a terminal: claude plugin install unslop --marketplace heydamir/unslop
+2. If that flag is not supported, run: claude plugin marketplace add heydamir/unslop, then: claude plugin install unslop@heydamir
+3. If an older copy of unslop sits in ~/.claude/skills or this project's .claude/skills folder, tell me and ask before deleting it. Otherwise /unslop keeps running the old copy.
+4. A new plugin only loads after Claude Code reloads. So for this session, find skills/unslop/SKILL.md in the installed plugin (or clone the repo to a temp folder) and follow it yourself, together with the reference files it links to. Tell me to run /reload-plugins so /unslop works next time.
+
+Step 2. Pick the screen
+1. Ask me which screen to work on if I have not said. One screen at a time: a dashboard, an app page or a landing page.
+2. Start the dev server and open that screen. If I only gave a live URL, work from that.
+
+Step 3. Audit first, change nothing yet
+1. List every sign of slop and where it lives: purple gradients, glows, emoji labels, shouty copy, uneven spacing, generic icons, cards inside cards and so on.
+2. Propose a direction taken from my product: its character, the one or two places that carry the color, and one signature detail.
+3. If the screen is already good, say so and suggest only small refinements.
+4. Wait for my OK on the direction before you edit.
+
+Step 4. Fix it pass by pass
+1. Work in the skill's order: spacing, color, icons, copy, type, layout, details, visuals, motion.
+2. Keep my existing stack and components. Do not add a UI library or rewrite the app.
+3. Show my real product instead of decorative blobs. Do not generate images, and do not connect an image service, unless I ask. If a scene really needs one, show me the prompt and the cost first.
+4. Keep text contrast passing, keep focus states visible and respect prefers-reduced-motion.
+5. Skip the story video unless I ask for it. It needs Playwright and ffmpeg.
+
+Step 5. Report
+Show me a before and after screenshot of the screen. List what you changed in each pass, what you skipped and why, and anything you need from me, such as real copy, a logo or product images.`,
+  },
+  {
     id: "nvidia-app-builder",
     title: "Build an app on an NVIDIA model",
     category: "Building apps",
